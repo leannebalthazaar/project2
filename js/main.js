@@ -27,22 +27,45 @@ themeBtn.setAttribute("aria-pressed", goDark);
 function priceLabel(price) {
 if (price === 0) {
 return "Free";
-} else if (price < 5) {
-return "Under $5";
+} else if (price < 20) {
+return "Under $20";
 }
 return "$" + price;
 }
 function cardHTML(t) {
 return `
 <div class="col-12 md:col-6 lg:col-4">
-<div class="card h-100">
+<article class="card h-100">
+${t.image
+  ? `<img src="${t.image}" class="card-img-top" alt="${t.title}">`
+  : `<div class="card-image-placeholder bg-body-secondary text-body-secondary">Add image</div>`}
 <div class="card-body d-flex flex-column">
 <h3 class="card-title">${t.title}</h3>
-<p>${t.category} · ${priceLabel(t.price)}</p>
-<button type="button" class="btn-solid theme-primary mt-auto save-btn"
+<p class="mb-2">${t.category} · ${priceLabel(t.price)}</p>
+<p class="mb-2">${t.date}</p>
+<div class="d-flex gap-2 mt-auto">
+<button type="button" class="btn-solid theme-primary"
+data-bs-toggle="dialog" data-bs-target="#eventDetails${t.id}">Details</button>
+<button type="button" class="btn-solid theme-primary save-btn"
 data-id="${t.id}" aria-pressed="false">Save</button>
 </div>
 </div>
+</article>
+<dialog class="dialog dialog-slide-up" id="eventDetails${t.id}" aria-labelledby="eventDetailsTitle${t.id}">
+<div class="dialog-header">
+<h2 class="dialog-title" id="eventDetailsTitle${t.id}">${t.title}</h2>
+<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+</div>
+<div class="dialog-body">
+<p><strong>Category:</strong> ${t.category}</p>
+<p><strong>Price:</strong> ${t.price === 0 ? "Free" : "$" + t.price.toFixed(2)}</p>
+<p><strong>Date:</strong> ${t.date}</p>
+<p>${t.description}</p>
+</div>
+<div class="dialog-footer">
+<button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+</div>
+</dialog>
 </div>`;
 }
 const tourList = document.querySelector("#tourList");

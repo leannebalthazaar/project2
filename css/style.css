@@ -4,6 +4,20 @@
   object-fit: cover;
 }
 
+.card-img-top,
+.card-image-placeholder {
+  aspect-ratio: 3 / 2;
+}
+
+.card-img-top {
+  object-fit: cover;
+}
+
+.card-image-placeholder {
+  display: grid;
+  place-items: center;
+}
+
 .is-saved {
   outline: 3px solid var(--bs-primary-border);
 }
