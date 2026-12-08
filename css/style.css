@@ -1,4 +1,9 @@
 /* Provided. You may add to it. */
+.carousel-item img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
 .is-saved {
   outline: 3px solid var(--bs-primary-border);
 }
