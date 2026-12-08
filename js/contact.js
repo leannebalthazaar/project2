@@ -6,6 +6,19 @@
 // - When valid: show "Thanks, <first name>! ..." in #confirmBox using
 //   textContent, remove d-none, and reset the form. No alert().
 
+const themeButtons = document.querySelectorAll(".theme-toggle");
+themeButtons.forEach(themeBtn => {
+themeBtn.addEventListener("click", () => {
+const root = document.documentElement;
+const goDark = root.getAttribute("data-bs-theme") !== "dark";
+root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
+themeButtons.forEach(button => {
+button.textContent = goDark ? "Light mode" : "Dark mode";
+button.setAttribute("aria-pressed", goDark);
+});
+});
+});
+
 const form = document.querySelector("#contactForm");
 function showError(input, message) {
 input.classList.add("is-invalid");

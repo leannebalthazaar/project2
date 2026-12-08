@@ -6,19 +6,25 @@ console.log(`Filter buttons: ${buttons.length}`);
 
 const note = document.querySelector("#note");
 const noteBtn = document.querySelector("#noteBtn");
-noteBtn.addEventListener("click", () => {
-const isHidden = note.classList.toggle("d-none");
-noteBtn.textContent = isHidden ? "Show note" : "Hide note";
-noteBtn.setAttribute("aria-expanded", !isHidden);
-});
+if (note && noteBtn) {
+  noteBtn.addEventListener("click", () => {
+    const isHidden = note.classList.toggle("d-none");
+    noteBtn.textContent = isHidden ? "Show note" : "Hide note";
+    noteBtn.setAttribute("aria-expanded", !isHidden);
+  });
+}
 
-const themeBtn = document.querySelector("#themeBtn");
-themeBtn.addEventListener("click", () => {
-const root = document.documentElement;
-const goDark = root.getAttribute("data-bs-theme") !== "dark";
-root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
-themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
-themeBtn.setAttribute("aria-pressed", goDark);
+const themeButtons = document.querySelectorAll(".theme-toggle");
+themeButtons.forEach(themeBtn => {
+  themeBtn.addEventListener("click", () => {
+    const root = document.documentElement;
+    const goDark = root.getAttribute("data-bs-theme") !== "dark";
+    root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
+    themeButtons.forEach(button => {
+      button.textContent = goDark ? "Light mode" : "Dark mode";
+      button.setAttribute("aria-pressed", goDark);
+    });
+  });
 });
 
 // PART C: CARDS FROM THE ARRAY
@@ -67,21 +73,23 @@ data-id="${t.id}" aria-pressed="false">Save</button>
 </div>`;
 }
 const tourList = document.querySelector("#tourList");
-tourList.innerHTML = tours.map(cardHTML).join("");
+if (tourList) {
+  tourList.innerHTML = tours.map(cardHTML).join("");
 
-const savedIds = [];
-const savedCount = document.querySelector("#savedCount");
-tourList.addEventListener("click", event => {
-const btn = event.target.closest(".save-btn");
-if (!btn) return;
-const id = Number(btn.dataset.id);
-const isSaved = btn.classList.toggle("is-saved");
-btn.textContent = isSaved ? "Saved" : "Save";
-btn.setAttribute("aria-pressed", isSaved);
-if (isSaved) {
-savedIds.push(id);
-} else {
-savedIds.splice(savedIds.indexOf(id), 1);
+  const savedIds = [];
+  const savedCount = document.querySelector("#savedCount");
+  tourList.addEventListener("click", event => {
+    const btn = event.target.closest(".save-btn");
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    const isSaved = btn.classList.toggle("is-saved");
+    btn.textContent = isSaved ? "Saved" : "Save";
+    btn.setAttribute("aria-pressed", isSaved);
+    if (isSaved) {
+      savedIds.push(id);
+    } else {
+      savedIds.splice(savedIds.indexOf(id), 1);
+    }
+    savedCount.textContent = savedIds.length;
+  });
 }
-savedCount.textContent = savedIds.length;
-});

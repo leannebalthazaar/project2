@@ -10,16 +10,36 @@
   <!-- defer runs your scripts after the page is ready. data.js must come before main.js -->
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/navigation.js" defer></script>
 </head>
 <body>
 
-  <header class="container my-4 d-flex justify-content-between align-items-center">
+  <header class="site-header">
+    <div class="container py-4 d-flex flex-wrap justify-content-between align-items-center site-header-inner">
     <h1 id="pageTitle">The Design Exchange</h1>
-    <div class="d-flex gap-2">
+    <div class="desktop-menu gap-2">
       <a href="index.html" class="btn-subtle theme-secondary">Home</a>
       <a href="detail.html" class="btn-subtle theme-secondary">About</a>
       <a href="contact.html" class="btn-subtle theme-secondary">Contact</a>
-      <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
+      <button type="button" id="themeBtn" class="btn-subtle theme-secondary theme-toggle" aria-pressed="false">Dark mode</button>
+    </div>
+    <button class="btn-icon navbar-toggler mobile-menu-toggle" type="button" data-bs-toggle="drawer" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+    </button>
+    <dialog class="drawer drawer-end" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="mobileMenuLabel">Menu</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body">
+        <ul class="nav navbar-nav me-auto mobile-menu-options">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="detail.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><button type="button" id="themeBtnMobile" class="nav-link drawer-theme-link theme-toggle" aria-pressed="false">Dark mode</button></li>
+        </ul>
+      </div>
+    </dialog>
     </div>
   </header>
 

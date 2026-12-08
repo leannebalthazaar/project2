@@ -8,44 +8,87 @@
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/bootstrap.bundle.min.js"></script>
   <script src="js/contact.js" defer></script>
+  <script src="js/navigation.js" defer></script>
 </head>
 <body>
 
-  <header class="container my-4 d-flex justify-content-between align-items-center">
+  <header class="site-header">
+    <div class="container py-4 d-flex flex-wrap justify-content-between align-items-center site-header-inner">
     <h1 id="pageTitle">The Design Exchange</h1>
-    <div class="d-flex gap-2">
+    <div class="desktop-menu gap-2">
       <a href="index.html" class="btn-subtle theme-secondary">Home</a>
       <a href="detail.html" class="btn-subtle theme-secondary">About</a>
       <a href="contact.html" class="btn-subtle theme-secondary">Contact</a>
-      <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
+      <button type="button" id="themeBtn" class="btn-subtle theme-secondary theme-toggle" aria-pressed="false">Dark mode</button>
+    </div>
+    <button class="btn-icon navbar-toggler mobile-menu-toggle" type="button" data-bs-toggle="drawer" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+    </button>
+    <dialog class="drawer drawer-end" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="mobileMenuLabel">Menu</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body">
+        <ul class="nav navbar-nav me-auto mobile-menu-options">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="detail.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><button type="button" id="themeBtnMobile" class="nav-link drawer-theme-link theme-toggle" aria-pressed="false">Dark mode</button></li>
+        </ul>
+      </div>
+    </dialog>
     </div>
   </header>
 
   <main class="container">
 
-    <form id="contactForm" style="max-width: 700px" novalidate>
-        <div class="form-field mb-3">
-          <label for="firstName" class="form-label">First name</label>
-          <input type="text" class="form-control" id="firstName" required aria-describedby="firstNameFeedback">
-          <div id="firstNameFeedback" class="invalid-feedback"></div>
+     <form id="contactForm" style="max-width: 900px" class="mx-auto">
+        <div class="contact-fields-grid">
+
+        <div class="form-field">
+        <label for="firstName" class="form-label">First name</label>
+        <input type="text" class="form-control" id="firstName">
         </div>
-        <div class="form-field mb-3">
-          <label for="email" class="form-label">Email</label>
-          <input type="email" class="form-control" id="email" required aria-describedby="emailFeedback">
-          <div id="emailFeedback" class="invalid-feedback"></div>
+
+        <div class="form-field">
+        <label for="lastName" class="form-label">Last name</label>
+        <input type="text" class="form-control" id="lastName">
         </div>
-        <div class="form-field mb-3">
-          <label for="message" class="form-label">Message</label>
-          <textarea class="form-control" id="message" rows="4" required minlength="10" aria-describedby="messageFeedback"></textarea>
-          <div id="messageFeedback" class="invalid-feedback"></div>
+
+        <div class="form-field">
+        <label for="fieldText" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="fieldText" placeholder="name@example.com">
+        <div class="form-text">We’ll never share your email with anyone else.</div>
         </div>
-        <div class="form-field mb-3">
-          <input type="checkbox" id="consent" class="check" required aria-describedby="consentFeedback">
-          <label for="consent">I agree to be contacted</label>
-          <div id="consentFeedback" class="invalid-feedback"></div>
+
+        <div class="form-field">
+        <label for="reason" class="form-label">Reason for Contact</label>
+        <select class="form-control" id="reason">
+           <option>Please select one...</option>
+           <option value="1">Workshop & Event Inquiries</option>
+           <option value="2">Partnership & Collaboration Opportunities</option>
+           <option value="3">Speaker & Instructor Opportunities</option>
+           <option value="4">Questions About The Design Exchange</option>
+           <option value="5">Other Inquiries</option>
+        </select>
         </div>
-      <button type="submit" class="btn-solid theme-primary">Send</button>
-    </form>
+
+        <div class="form-field contact-field-full">
+        <label for="message" class="form-label">Message</label>
+        <textarea class="form-control" id="message" rows="4"></textarea>
+        </div>
+
+        <div class="form-field contact-field-full">
+        <input type="checkbox" id="checkLabel" class="check" />
+        <label for="checkLabel">I confirm that the information provided is accurate and consent to be contacted regarding my inquiry.</label>
+        </div>
+
+        <div class="contact-field-full">
+        <button class="btn-solid theme-primary mt-5">Submit Inquiry</button>
+        </div>
+        </div>
+        </form>
 
     <!-- JavaScript shows the confirmation message here -->
     <div id="confirmBox" class="d-none mt-4" role="status"></div>
@@ -53,7 +96,7 @@
   </main>
 
   <footer class="container my-5">
-    <p>CCT360 Lab 7</p>
+    <p class="text-center fw-bold">ⓒ2026 The Design Exchange</p>
   </footer>
 
 </body>
