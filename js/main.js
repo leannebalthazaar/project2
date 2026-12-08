@@ -1,8 +1,6 @@
 // Lab 7: Campus Cafe page (index.html). Test after each step.
 
 // PART B: CHANGE THE PAGE
-const pageTitle = document.querySelector("#pageTitle");
-pageTitle.textContent = "Campus Cafe Menu";
 const buttons = document.querySelectorAll(".filter-btn");
 console.log(`Filter buttons: ${buttons.length}`);
 

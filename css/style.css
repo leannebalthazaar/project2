@@ -1,4 +1,27 @@
 /* Provided. You may add to it. */
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.about-sidebar {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.core-values {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.core-value {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+
 .carousel-item img {
   aspect-ratio: 3 / 2;
   object-fit: cover;
@@ -18,9 +41,33 @@
   place-items: center;
 }
 
+.faq-question {
+  font-size: 16pt;
+  font-weight: 700;
+}
+
+.faq-question .accordion-icon {
+  width: 16pt;
+  height: 16pt;
+}
+
+.faq-list .accordion-item {
+  border: 0;
+}
+
+.faq-list .accordion-item + .accordion-item {
+  border-top: 1pt solid #000;
+}
+
 .is-saved {
   outline: 3px solid var(--bs-primary-border);
 }
 .filter-btn.is-active {
   outline: 3px solid var(--bs-primary-border);
+}
+
+@media (max-width: 767.98px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

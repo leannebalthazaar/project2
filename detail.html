@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Campus Cafe Menu</title>
+  <title>About Us</title>
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/bootstrap.bundle.min.js"></script>
@@ -23,30 +23,88 @@
     </div>
   </header>
 
-  <main class="container">
+  <div class="about-layout container">
+    <main class="about-main">
 
-    <p id="note">Welcome to the Campus Cafe! Save your favourite items.</p>
-    <button type="button" id="noteBtn" class="btn-subtle theme-secondary" aria-controls="note" aria-expanded="true">Hide note</button>
+    <p id="note"><strong><em>Where creative minds meet, ideas grow, and possibilities take shape.</em></strong>
+      <br>The Design Exchange is a Toronto-based creative community dedicated to bringing people together through graphic design, marketing, and creative development. We provide opportunities for individuals to explore new skills, exchange ideas, and connect with like-minded creatives through interactive workshops, industry events, and collaborative experiences.</p>
 
-    <div class="my-4">
-      <label for="searchBox" class="form-label">Search</label>
-      <input type="search" id="searchBox" class="form-control" placeholder="Type to search">
+    <h3>Frequently Asked Questions</h3>
+    <div class="mt-4 faq-list">
+      <details class="accordion-item" name="aboutFaq">
+        <summary class="accordion-header">
+          <span class="faq-question d-inline-flex align-items-center gap-2">Who can attend The Design Exchange events?
+            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+          </span>
+        </summary>
+        <div class="accordion-body">Our workshops and events are open to anyone interested in graphic design, marketing, and creative development, regardless of their experience level.</div>
+      </details>
+      <details class="accordion-item" name="aboutFaq">
+        <summary class="accordion-header">
+          <span class="faq-question d-inline-flex align-items-center gap-2">Where are your events and workshops held?
+            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+          </span>
+        </summary>
+        <div class="accordion-body">Our events primarily take place at creative spaces and event venues throughout Toronto, with select virtual opportunities available.</div>
+      </details>
+      <details class="accordion-item" name="aboutFaq">
+        <summary class="accordion-header">
+          <span class="faq-question d-inline-flex align-items-center gap-2">How can I register for an event?
+            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+          </span>
+        </summary>
+        <div class="accordion-body">You can explore our upcoming workshops and events through our website and register directly through each event's individual registration page.</div>
+      </details>
+      <details class="accordion-item" name="aboutFaq">
+        <summary class="accordion-header">
+          <span class="faq-question d-inline-flex align-items-center gap-2">Can I collaborate with The Design Exchange?
+            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+          </span>
+        </summary>
+        <div class="accordion-body">Absolutely! We welcome opportunities to collaborate with creative professionals, businesses, organizations, and industry speakers who share our passion for creativity and learning.</div>
+      </details>
+      <details class="accordion-item" name="aboutFaq">
+        <summary class="accordion-header">
+          <span class="faq-question d-inline-flex align-items-center gap-2">Do I need previous design or marketing experience?
+            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+          </span>
+        </summary>
+        <div class="accordion-body">Not at all! We offer beginner-friendly workshops alongside more advanced sessions, allowing participants to find experiences that suit their interests and skill levels.</div>
+      </details>
     </div>
 
-    <div class="d-flex gap-2 mb-3" id="filters">
-      <button type="button" class="btn-solid theme-primary filter-btn is-active" data-category="All" aria-pressed="true">All</button>
-      <button type="button" class="btn-solid theme-primary filter-btn" data-category="Drinks" aria-pressed="false">Drinks</button>
-      <button type="button" class="btn-solid theme-primary filter-btn" data-category="Snacks" aria-pressed="false">Snacks</button>
-      <button type="button" class="btn-solid theme-primary filter-btn" data-category="Meals" aria-pressed="false">Meals</button>
-    </div>
+    <h3>Join Our Community</h3>
+    <p>Your next idea could be the beginning of something extraordinary. Explore our upcoming workshops, meet new people, and discover what you can create with The Design Exchange.</p>
 
-    <p id="count" role="status" aria-live="polite"></p>
-    <p>Saved: <span id="savedCount">0</span></p>
+    </main>
 
-    <!-- JavaScript draws the cards here. Leave this container empty. -->
-    <div class="row g-4" id="tourList"></div>
+    <section class="about-sidebar">
+      <p><strong>thedesignexchangeto@gmail.com
+        <br>
+        @designexchangeto
+        <br>
+        (416) 123-14567</strong></p>
 
-  </main>
+      <p><em>Located in Toronto, ON.
+        <br>Working worldwide.</em></p>
+      <hr>
+
+      <p>Founded: <strong>2025</strong>
+        <br>
+      Event Formats: <strong>In-Person & Virtual</strong>
+      <br>
+      Events Hosted: <strong>53</strong>
+      <br>
+      Total Participants: <strong>1,503</strong></p>
+
+      <h4>Our Core Values</h4>
+      <div class="core-values">
+        <p class="btn-subtle theme-secondary core-value">Creativity</p>
+        <p class="btn-subtle theme-secondary core-value">Collaboration</p>
+        <p class="btn-subtle theme-secondary core-value">Innovation</p>
+      </div>
+    </section>
+  </div>
 
   <footer class="container my-5">
     <p class="text-center fw-bold">ⓒ2026 The Design Exchange</p>
