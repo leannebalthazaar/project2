@@ -142,7 +142,8 @@ body > main > h1 {
 
 .site-header .desktop-menu > a,
 .site-header .desktop-menu > button,
-#noteBtn {
+#noteBtn,
+#communityBtn {
   background-color: #EDE6DE;
   color: #3B161D;
 }
@@ -150,7 +151,8 @@ body > main > h1 {
 .site-header .desktop-menu > a,
 .site-header .desktop-menu > button,
 .site-header .mobile-menu-options .nav-link,
-#noteBtn {
+#noteBtn,
+#communityBtn {
   font-family: "Young Serif", serif;
 }
 

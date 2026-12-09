@@ -6,13 +6,21 @@ console.log(`Filter buttons: ${buttons.length}`);
 
 const note = document.querySelector("#note");
 const noteBtn = document.querySelector("#noteBtn");
-if (note && noteBtn) {
-  noteBtn.addEventListener("click", () => {
-    const isHidden = note.classList.toggle("d-none");
-    noteBtn.textContent = isHidden ? "Show note" : "Hide note";
-    noteBtn.setAttribute("aria-expanded", !isHidden);
+function setupNoteToggle(content, button, collapsedLabel, expandedLabel) {
+  if (!content || !button) return;
+  button.addEventListener("click", () => {
+    const isHidden = content.classList.toggle("d-none");
+    button.textContent = isHidden ? collapsedLabel : expandedLabel;
+    button.setAttribute("aria-expanded", !isHidden);
   });
 }
+setupNoteToggle(note, noteBtn, "Show note", "Hide note");
+setupNoteToggle(
+  document.querySelector("#communityNote"),
+  document.querySelector("#communityBtn"),
+  "Interested? Read More!",
+  "Hide note",
+);
 
 const themeButtons = document.querySelectorAll(".theme-toggle");
 themeButtons.forEach(themeBtn => {
