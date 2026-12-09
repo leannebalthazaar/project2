@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Campus Cafe Menu</title>
+  <title>Home - The Design Exchange</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/bootstrap.bundle.min.js"></script>
@@ -12,7 +13,7 @@
   <script src="js/main.js" defer></script>
   <script src="js/navigation.js" defer></script>
 </head>
-<body>
+<body class="index-page">
 
   <header class="site-header">
     <div class="container py-4 d-flex flex-wrap justify-content-between align-items-center site-header-inner">
@@ -45,6 +46,7 @@
 
   <main class="container">
 
+    <br>
     <p id="note"><strong>Welcome to the Design Exchange</strong> - a creative learning and networking hub in Toronto that brings together designers, marketers, and creative professionals through hands-on workshops, industry events, and collaborative experiences.</p>
     <button type="button" id="noteBtn" class="btn-subtle theme-secondary" aria-controls="note" aria-expanded="true">Hide note</button>
 
@@ -79,22 +81,25 @@
     </div>
   </div>
 </div>
+<br>
     </div>
 
-    <div class="my-4">
-      <label for="searchBox" class="form-label">Search</label>
-      <input type="search" id="searchBox" class="form-control" placeholder="Type to search">
-    </div>
+    <section class="card-gallery">
+      <div class="my-4">
+        <label for="searchBox" class="form-label">Search</label>
+        <input type="search" id="searchBox" class="form-control" placeholder="Type to search">
+      </div>
 
-    <p id="count" role="status" aria-live="polite"></p>
-    <p>Saved: <span id="savedCount">0</span></p>
+      <p id="count" role="status" aria-live="polite"></p>
+      <p>Saved: <span id="savedCount">0</span></p>
 
-    <!-- JavaScript draws the cards here. Leave this container empty. -->
-    <div class="row g-4" id="tourList"></div>
+      <!-- JavaScript draws the cards here. Leave this container empty. -->
+      <div class="row g-4" id="tourList"></div>
+    </section>
 
   </main>
 
-  <footer class="container my-5">
+  <footer class="container">
     <p class="text-center fw-bold">ⓒ2026 The Design Exchange</p>
   </footer>
 

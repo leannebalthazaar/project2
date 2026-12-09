@@ -33,7 +33,86 @@ h4 {
 }
 
 body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
   font-family: "Instrument Sans", sans-serif;
+}
+
+body.index-page {
+  background-color: #EDE6DE;
+}
+
+body > main,
+body > .about-layout {
+  flex: 1;
+  position: relative;
+  isolation: isolate;
+}
+
+body.index-page > main {
+  flex: 0 0 auto;
+}
+
+dialog:not([open]) {
+  display: none;
+}
+
+body > main::before,
+body > .about-layout::before,
+body > footer::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  content: "";
+}
+
+body > main::before,
+body > .about-layout::before {
+  background-color: #E6C6CB;
+}
+
+body > .about-layout::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw) 0 calc(66.6667% + 0.25rem);
+  background-color: #EDE6DE;
+  content: "";
+}
+
+.card-gallery {
+  display: flow-root;
+  position: relative;
+  isolation: isolate;
+}
+
+.card-gallery::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background-color: #EDE6DE;
+  content: "";
+}
+
+footer {
+  position: relative;
+  margin-top: auto;
+  isolation: isolate;
+  color: #6C1C37;
+  padding: 1.25rem 0.75rem;
+}
+
+body > footer::before {
+  background-color: #CEBA7D;
+}
+
+footer p {
+  color: #6C1C37;
+  margin-bottom: 0;
 }
 
 em {
@@ -46,7 +125,15 @@ em {
 }
 
 .site-header h1 {
+  font-family: "Young Serif", serif;
   color: #E6C6CB;
+}
+
+body > main > h1 {
+  max-width: 900px;
+  margin-right: auto;
+  margin-left: auto;
+  color: #6C1C37;
 }
 
 .site-header .desktop-menu > a,
@@ -75,6 +162,7 @@ em {
 
 .mobile-menu-toggle.is-visible {
   display: inline-flex;
+  color: #CEBA7D;
 }
 
 .contact-fields-grid {
@@ -95,8 +183,16 @@ em {
 }
 
 .about-sidebar {
+  align-self: stretch;
   min-width: 0;
   overflow-wrap: anywhere;
+  background-color: #EDE6DE;
+  padding: 1rem;
+}
+
+.about-sidebar strong,
+.about-sidebar h4 {
+  color: #B55A6B;
 }
 
 .core-values {
@@ -108,6 +204,13 @@ em {
   display: flex;
   justify-content: center;
   margin: 0;
+}
+
+.about-sidebar .core-value {
+  background-color: #CEBA7D;
+  border-color: #CEBA7D;
+  color: #6C1C37;
+  outline-color: #CEBA7D;
 }
 
 .mobile-menu-toggle .accordion-icon {
@@ -137,6 +240,27 @@ em {
   object-fit: cover;
 }
 
+#tourList .btn-solid.theme-primary:not(.save-btn) {
+  background-color: #CEBA7D;
+  border-color: #CEBA7D;
+  color: #6C1C37;
+  outline-color: #CEBA7D;
+}
+
+#tourList .btn-solid.theme-primary.save-btn {
+  background-color: #B55A6B;
+  border-color: #B55A6B;
+  color: #EDE6DE;
+  outline-color: #B55A6B;
+}
+
+#contactForm .btn-solid.theme-primary {
+  background-color: #CEBA7D;
+  border-color: #CEBA7D;
+  color: #6C1C37;
+  outline-color: #CEBA7D;
+}
+
 .card-image-placeholder {
   display: grid;
   place-items: center;
@@ -145,6 +269,7 @@ em {
 .faq-question {
   font-size: 16pt;
   font-weight: 700;
+  color: #6C1C37;
 }
 
 .faq-question .accordion-icon {
@@ -175,4 +300,61 @@ em {
   .about-layout {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  body > .about-layout::after {
+    left: 0.75rem;
+  }
+}
+
+html[data-bs-theme="dark"] body {
+  background-color: #211015;
+  color: #EDE6DE;
+}
+
+html[data-bs-theme="dark"] body.index-page {
+  background-color: #211015;
+}
+
+html[data-bs-theme="dark"] body > main::before,
+html[data-bs-theme="dark"] body > .about-layout::before {
+  background-color: #3B161D;
+}
+
+html[data-bs-theme="dark"] .card-gallery::before,
+html[data-bs-theme="dark"] body > .about-layout::after,
+html[data-bs-theme="dark"] .about-sidebar,
+html[data-bs-theme="dark"] #tourList .card,
+html[data-bs-theme="dark"] .drawer {
+  background-color: #2D1118;
+}
+
+html[data-bs-theme="dark"] #tourList .card {
+  border-color: #6C1C37;
+  color: #EDE6DE;
+}
+
+html[data-bs-theme="dark"] body > footer::before {
+  background-color: #6C1C37;
+}
+
+html[data-bs-theme="dark"] footer,
+html[data-bs-theme="dark"] footer p,
+html[data-bs-theme="dark"] body > main > h1,
+html[data-bs-theme="dark"] .faq-question {
+  color: #EDE6DE;
+}
+
+html[data-bs-theme="dark"] .about-sidebar strong,
+html[data-bs-theme="dark"] .about-sidebar h4 {
+  color: #E6C6CB;
+}
+
+html[data-bs-theme="dark"] .form-control {
+  background-color: #2D1118;
+  border-color: #6C1C37;
+  color: #EDE6DE;
+}
+
+html[data-bs-theme="dark"] .faq-list .accordion-item + .accordion-item {
+  border-top-color: #B55A6B;
 }
