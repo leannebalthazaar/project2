@@ -20,6 +20,16 @@ button.setAttribute("aria-pressed", goDark);
 });
 
 const form = document.querySelector("#contactForm");
+const message = document.querySelector("#message");
+const messageCharacterCount = document.querySelector("#messageCharacterCount");
+
+function updateMessageCharacterCount() {
+const count = message.value.length;
+messageCharacterCount.textContent = `${count} ${count === 1 ? "character" : "characters"}`;
+}
+
+updateMessageCharacterCount();
+
 function showError(input, message) {
 input.classList.add("is-invalid");
 document.querySelector(`#${input.id}Feedback`).textContent = message;
@@ -59,8 +69,10 @@ const confirmBox = document.querySelector("#confirmBox");
 confirmBox.textContent = `Thanks, ${firstName.value}! We will reply soon.`;
 confirmBox.classList.remove("d-none");
 form.reset();
+updateMessageCharacterCount();
 });
 form.addEventListener("input", event => {
+if (event.target === message) updateMessageCharacterCount();
 if (event.target.classList.contains("is-invalid")) {
 checkField(event.target);
 }

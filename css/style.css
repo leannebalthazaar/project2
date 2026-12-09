@@ -136,10 +136,22 @@ body > main > h1 {
   color: #6C1C37;
 }
 
+.about-main > h1 {
+  color: #6C1C37;
+}
+
 .site-header .desktop-menu > a,
-.site-header .desktop-menu > button {
+.site-header .desktop-menu > button,
+#noteBtn {
   background-color: #EDE6DE;
   color: #3B161D;
+}
+
+.site-header .desktop-menu > a,
+.site-header .desktop-menu > button,
+.site-header .mobile-menu-options .nav-link,
+#noteBtn {
+  font-family: "Young Serif", serif;
 }
 
 .site-header .desktop-menu > .theme-toggle {
@@ -376,6 +388,7 @@ html[data-bs-theme="dark"] body > footer::before {
 html[data-bs-theme="dark"] footer,
 html[data-bs-theme="dark"] footer p,
 html[data-bs-theme="dark"] body > main > h1,
+html[data-bs-theme="dark"] .about-main > h1,
 html[data-bs-theme="dark"] .faq-question {
   color: #EDE6DE;
 }
