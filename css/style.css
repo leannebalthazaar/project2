@@ -261,6 +261,10 @@ body > main > h1 {
   outline-color: #CEBA7D;
 }
 
+#contactForm .check {
+  accent-color: #3B161D;
+}
+
 .card-image-placeholder {
   display: grid;
   place-items: center;
@@ -302,7 +306,31 @@ body > main > h1 {
   }
 
   body > .about-layout::after {
-    left: 0.75rem;
+    display: none;
+  }
+
+  .about-main,
+  .about-sidebar {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .about-main::before,
+  .about-sidebar::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    content: "";
+  }
+
+  .about-main::before {
+    background-color: #E6C6CB;
+  }
+
+  .about-sidebar::before {
+    background-color: #EDE6DE;
   }
 }
 
@@ -325,6 +353,14 @@ html[data-bs-theme="dark"] body > .about-layout::after,
 html[data-bs-theme="dark"] .about-sidebar,
 html[data-bs-theme="dark"] #tourList .card,
 html[data-bs-theme="dark"] .drawer {
+  background-color: #2D1118;
+}
+
+html[data-bs-theme="dark"] .about-main::before {
+  background-color: #3B161D;
+}
+
+html[data-bs-theme="dark"] .about-sidebar::before {
   background-color: #2D1118;
 }
 
